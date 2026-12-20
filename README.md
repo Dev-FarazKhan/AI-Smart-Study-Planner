@@ -7,7 +7,6 @@
 ![Android](https://img.shields.io/badge/Android-API%2023%2B-3DDC84)
 ![Status](https://img.shields.io/badge/Status-Untested%20prototype-lightgrey)
 
-[![Android build](https://github.com/Dev-FarazKhan/AI-Smart-Study-Planner/actions/workflows/android-build.yml/badge.svg)](https://github.com/Dev-FarazKhan/AI-Smart-Study-Planner/actions/workflows/android-build.yml)
 
 [Academic report](Assignment-03-UX-UI-AI-Android-Apps.pdf) · [Architecture](docs/ARCHITECTURE.md) · [Testing checklist](docs/TESTING.md)
 
