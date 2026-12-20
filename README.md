@@ -7,6 +7,10 @@
 ![Android](https://img.shields.io/badge/Android-API%2023%2B-3DDC84)
 ![Status](https://img.shields.io/badge/Status-Untested%20prototype-lightgrey)
 
+[![Android build](https://github.com/Dev-FarazKhan/AI-Smart-Study-Planner/actions/workflows/android-build.yml/badge.svg)](https://github.com/Dev-FarazKhan/AI-Smart-Study-Planner/actions/workflows/android-build.yml)
+
+[Academic report](Assignment-03-UX-UI-AI-Android-Apps.pdf) · [Architecture](docs/ARCHITECTURE.md) · [Testing checklist](docs/TESTING.md)
+
 ## Overview
 
 AI Smart Study Planner explores how accessible interfaces and intelligent scheduling can help students organize their study time. Developed as a practical companion to Mobile App Development Theory Assignment 03, the prototype translates conceptual UX/UI wireframes into a native Android interface.
@@ -50,6 +54,10 @@ The current prototype uses a single Compose activity with local UI state, a dete
 
 ```text
 AI-Smart-Study-Planner/
+├── .github/workflows/android-build.yml
+├── docs/
+│   ├── ARCHITECTURE.md
+│   └── TESTING.md
 ├── app/
 │   ├── build.gradle.kts
 │   └── src/main/
@@ -74,6 +82,10 @@ gradle assembleDebug
 ```
 
 Open the project in Android Studio, sync Gradle and select a device to run it. A local Gradle installation is required because wrapper files are not included.
+
+## Continuous integration
+
+GitHub Actions is configured to build the debug APK on pushes and pull requests targeting main (and on manual dispatch). A successful run publishes the debug APK as a workflow artifact. Check the Actions tab for actual results; configuration alone does not establish a passing build.
 
 ## Development roadmap
 
