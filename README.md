@@ -1,37 +1,96 @@
 # AI Smart Study Planner
 
-> User-centered study planning for Android.
+**A user-centered Android study planning prototype**
 
-**Mobile App Development · Theory Assignment 03 · Fall 2026**
-
-## Academic report
-
-[Read Assignment 03 — UX/UI in AI-Based Android Apps](Assignment-03-UX-UI-AI-Android-Apps.pdf)
+![Kotlin](https://img.shields.io/badge/Kotlin-2.0.21-7F52FF)
+![Jetpack Compose](https://img.shields.io/badge/Jetpack%20Compose-Material%203-4285F4)
+![Android](https://img.shields.io/badge/Android-API%2023%2B-3DDC84)
+![Status](https://img.shields.io/badge/Status-Untested%20prototype-lightgrey)
 
 ## Overview
 
-A Kotlin and Jetpack Compose prototype inspired by the assignment's two conceptual wireframes.
+AI Smart Study Planner explores how accessible interfaces and intelligent scheduling can help students organize their study time. Developed as a practical companion to Mobile App Development Theory Assignment 03, the prototype translates conceptual UX/UI wireframes into a native Android interface.
 
-## Prototype features
+## Academic documentation
 
-- Home dashboard with completion tracking
-- Subject, exam date and available hours input
-- Local rule-based allocation of study minutes across subjects
-- Review, adjust, discard and save a draft schedule
-- Device speech recognition for subject input, where supported
-- Offline schedule persistence and confirmed deletion
-- Material 3 interface with four navigation destinations
+[View Assignment 03 — Understanding and Applying UX/UI in AI-Based Android Apps (PDF)](Assignment-03-UX-UI-AI-Android-Apps.pdf)
 
-## Technology
+## Features
 
-Kotlin, Jetpack Compose, Material 3, Android SharedPreferences, Android speech recognition.
+| Module | Prototype functionality |
+| --- | --- |
+| Home | Study dashboard, session completion and daily progress |
+| AI plan setup | Subject input, exam date validation and daily study time |
+| Plan review | Rule-based time allocation, duration editing, save and discard |
+| Voice input | Device speech recognition, subject to device support |
+| Profile | Local data storage and confirmed schedule deletion |
 
-## Run locally
+## User journey
 
-1. Clone this repository and open it in Android Studio.
-2. Use JDK 17, Android SDK 35 and Gradle 8.9 (a local Gradle installation is required because wrapper files are not included).
-3. Sync Gradle and run the app on an Android device or emulator (API 23+).
+```mermaid
+flowchart LR
+ A[Home] --> B[Enter study details]
+ B --> C[Generate draft]
+ C --> D[Review and edit]
+ D --> E[Save schedule]
+ E --> A
+```
 
-## Limitations and status
+## UX/UI principles
 
-Source code is provided but has not yet been compiled or tested on a device. The scheduler divides daily time equally; exam date is validated but does not yet influence prioritization. No trained AI model or external AI API is used. Adaptive reminders, deadline-aware scheduling and automatic rescheduling remain future work. The assignment wireframes are conceptual, not screenshots of the implementation.
+- **Simplicity:** Focused screens and clear primary actions.
+- **Consistency:** Material 3 components and persistent navigation.
+- **Feedback:** Input validation, progress indicators and save confirmations.
+- **User control:** Editable drafts and explicit deletion confirmation.
+- **Accessibility:** Readable labels and standard Android controls; formal accessibility testing is pending.
+
+## Technical architecture
+
+The current prototype uses a single Compose activity with local UI state, a deterministic scheduling rule and SharedPreferences persistence. Speech recognition is delegated to the device's speech service.
+
+```text
+AI-Smart-Study-Planner/
+├── app/
+│   ├── build.gradle.kts
+│   └── src/main/
+│       ├── AndroidManifest.xml
+│       └── java/com/faraz/studyplanner/
+│           └── MainActivity.kt
+├── build.gradle.kts
+├── settings.gradle.kts
+├── gradle.properties
+├── Assignment-03-UX-UI-AI-Android-Apps.pdf
+└── README.md
+```
+
+## Getting started
+
+**Requirements:** Android Studio, JDK 17, Android SDK 35, Gradle 8.9 and an emulator or device running API 23 or later.
+
+```bash
+git clone https://github.com/Dev-FarazKhan/AI-Smart-Study-Planner.git
+cd AI-Smart-Study-Planner
+gradle assembleDebug
+```
+
+Open the project in Android Studio, sync Gradle and select a device to run it. A local Gradle installation is required because wrapper files are not included.
+
+## Development roadmap
+
+- [x] Academic report and conceptual wireframes
+- [x] Initial Compose source implementation
+- [x] Local scheduling and persistence code
+- [ ] Build verification and device testing
+- [ ] Deadline-aware prioritization and adaptive reminders
+- [ ] Automated tests and verified application screenshots
+
+## Project limitations
+
+This is an academic prototype, not a production-ready AI application. Scheduling currently divides available time equally among subjects; the exam date is validated but does not affect allocation. No trained AI model or external AI API is integrated. Source code has not yet been compiled or device-tested. The PDF contains conceptual wireframes rather than implementation screenshots.
+
+## Author
+
+**Muhammad Faraz Khan**  
+BS Computer Science · Semester 5 · Fall 2026  
+Mobile App Development — Theory Assignment 03  
+[GitHub profile](https://github.com/Dev-FarazKhan)
